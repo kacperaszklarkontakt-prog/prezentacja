@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promieniowanie Podczerwone - Referat</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+        }
+
+        section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Zmiana na start, żeby tekst nie uciekał pod przyciski */
+            align-items: center;
+            padding: 20px;
+            padding-bottom: 100px; /* Miejsce na przyciski */
+            box-sizing: border-box;
+            text-align: center;
+            transform: translateY(-100%); 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            overflow-y: auto; /* Dodatkowe przewijanie treści na małym ekranie */
+        }
+
+        section.active {
+            transform: translateY(0);
+            z-index: 2;
+        }
+
+        #s1 { background-color: #120000; border-top: 6px solid #e60000; }
+        #s2 { background-color: #1a0000; border-top: 6px solid #e60000; }
+        #s3 { background-color: #220000; border-top: 6px solid #e60000; }
+        #s4 { background-color: #2a0000; border-top: 6px solid #e60000; }
+
+        h1 { font-size: 1.8rem; color: #ff4d4d; margin-top: 30px; margin-bottom: 20px; font-weight: bold; }
+        p { font-size: 1.1rem; max-width: 850px; line-height: 1.5; color: #f0f0f0; margin: 10px 0; }
+        ul { text-align: left; font-size: 1rem; line-height: 1.6; display: inline-block; }
+        b { color: #ff8080; }
+
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 90px;
+            width: 100%;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(transparent, #0d0d0d 40%);
+        }
+
+        .nav-btn {
+            background: #1a1a1a;
+            border: 2px solid #ff4d4d;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: #ff4d4d; color: black; }
+        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <section id="s1" class="active">
+        <h1>Charakterystyka promieniowania</h1>
+        <p><b>Promieniowanie podczerwone (IR)</b> to fala elektromagnetyczna o długości większej niż światło widzialne, ale mniejszej niż fale radiowe.</p>
+        <p>W widmie fal znajduje się bezpośrednio pod kolorem czerwonym. Często nazywane jest <b>promieniowaniem cieplnym</b>, ponieważ odbieramy je głównie jako ciepło.</p>
+    </section>
+
+    <section id="s2">
+        <h1>Źródła podczerwieni</h1>
+        <p>Podczerwień jest emitowana przez każde ciało o temperaturze wyższej od zera bezwzględnego.</p>
+        <p><b>Naturalne źródła:</b> Słońce (najsilniejsze źródło docierające do Ziemi) oraz organizmy żywe (ciepło ciała).<br><br>
+           <b>Sztuczne źródła:</b> Grzejniki elektryczne, klasyczne żarówki, lasery oraz procesy przemysłowe.</p>
+    </section>
+
+    <section id="s3">
+        <h1>Zastosowania praktyczne</h1>
+        <ul style="list-style-type: square;">
+            <li><b>Elektronika:</b> Piloty RTV, bezprzewodowe myszki.</li>
+            <li><b>Medycyna:</b> Zabiegi rozgrzewające i fizykoterapia.</li>
+            <li><b>Termowizja:</b> Kamery strażackie i czujniki ruchu.</li>
+            <li><b>Astronomia:</b> Obserwacje teleskopowe (np. Teleskop Jamesa Webba).</li>
+        </ul>
+    </section>
+
+    <section id="s4">
+        <h1>Wpływ na zdrowie</h1>
+        <p>Podczerwień w umiarkowanych dawkach jest bezpieczna i lecznicza – pomaga w regeneracji tkanek i rozluźnianiu mięśni.</p>
+        <p><b>Zagrożenia:</b> Bardzo silne źródła mogą spowodować oparzenia. Brak odruchu mrugania przy kontakcie z podczerwienią sprawia, że silne wiązki są groźne dla soczewki i siatkówki oka.</p>
+    </section>
+
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" onclick="nav(-1)" disabled>Wstecz</button>
+        <button id="nextBtn" class="nav-btn" onclick="nav(1)">Dalej</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 4;
+
+        function nav(dir) {
+            if (dir === 1) {
+                if (current < total) {
+                    current++;
+                    document.getElementById('s' + current).classList.add('active');
+                } else {
+                    // Powrót do strony głównej
+                    window.location.href = "index.html";
+                }
+            } else if (dir === -1 && current > 1) {
+                document.getElementById('s' + current).classList.remove('active');
+                current--;
+            }
+            
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('prevBtn').disabled = (current === 1);
+            document.getElementById('nextBtn').innerText = (current === total) ? "Koniec" : "Dalej";
+        }
+    </script>
+</body>
+</html>

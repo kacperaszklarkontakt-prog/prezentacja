@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikrofale - Referat</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+        }
+
+        section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+            padding-bottom: 100px;
+            box-sizing: border-box;
+            text-align: center;
+            transform: translateY(-100%); 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        section.active {
+            transform: translateY(0);
+            z-index: 2;
+        }
+
+        /* Stylistyka neonowa - odcienie niebieskiego i morskiego */
+        #s1 { background-color: #000a12; border-top: 6px solid #00f2ff; }
+        #s2 { background-color: #00101a; border-top: 6px solid #00f2ff; }
+        #s3 { background-color: #001622; border-top: 6px solid #00f2ff; }
+        #s4 { background-color: #001c2a; border-top: 6px solid #00f2ff; }
+
+        h1 { font-size: 1.8rem; color: #00f2ff; margin-top: 30px; margin-bottom: 20px; font-weight: bold; text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+        p { font-size: 1.1rem; max-width: 850px; line-height: 1.5; color: #f0f0f0; margin: 10px 0; }
+        ul { text-align: left; font-size: 1rem; line-height: 1.6; display: inline-block; }
+        b { color: #80f9ff; }
+
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 90px;
+            width: 100%;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(transparent, #0d0d0d 40%);
+        }
+
+        .nav-btn {
+            background: #1a1a1a;
+            border: 2px solid #00f2ff;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: #00f2ff; color: black; }
+        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <section id="s1" class="active">
+        <h1>Czym są mikrofale?</h1>
+        <p><b>Mikrofale</b> to rodzaj promieniowania elektromagnetycznego o długości fali od ok. 1 mm do 30 cm. Znajdują się w widmie pomiędzy falami radiowymi a podczerwienią.</p>
+        <p>Ich nazwa ("mikro") wzięła się stąd, że mają krótszą falę niż tradycyjne fale radiowe używane dawniej w radiofonii.</p>
+    </section>
+
+    <section id="s2">
+        <h1>Jak powstają?</h1>
+        <p>W naturze mikrofale są częścią promieniowania kosmicznego. Jednak w technologii wytwarzamy je sztucznie za pomocą specjalnych lamp elektronowych (np. <b>magnetronów</b>) lub układów półprzewodnikowych.</p>
+        <p>Magnetron to serce każdej kuchenki mikrofalowej – zamienia on energię elektryczną na bardzo silne pole elektromagnetyczne.</p>
+    </section>
+
+    <section id="s3">
+        <h1>Zastosowania mikrofali</h1>
+        <ul style="list-style-type: square;">
+            <li><b>Telekomunikacja:</b> Obsługa sieci Wi-Fi, Bluetooth oraz telefonia komórkowa (LTE/5G).</li>
+            <li><b>Nawigacja:</b> Systemy GPS, które pozwalają wyznaczyć trasę w telefonie.</li>
+            <li><b>Radary:</b> Używane w lotnictwie i przez policję do pomiaru prędkości.</li>
+            <li><b>Gastronomia:</b> Szybkie podgrzewanie potraw poprzez wprawianie cząsteczek wody w drgania.</li>
+        </ul>
+    </section>
+
+    <section id="s4">
+        <h1>Bezpieczeństwo i zdrowie</h1>
+        <p>Mikrofale są promieniowaniem <b>niejonizującym</b>, co oznacza, że nie niszczą struktury DNA (w przeciwieństwie do promieni X). Są bezpieczne, o ile urządzenia są szczelne.</p>
+        <p><b>Ważne fakty:</b><br>
+        • Metalowe przedmioty w mikrofalówce mogą powodować iskrzenie i pożar.<br>
+        • Silne, nieskoncentrowane pole mikrofalowe może powodować przegrzanie tkanek organizmu, dlatego radary i nadajniki są odpowiednio zabezpieczone.</p>
+    </section>
+
+    <div class="controls">
+        <button id="prevBtn" class="nav-btn" onclick="nav(-1)" disabled>Wstecz</button>
+        <button id="nextBtn" class="nav-btn" onclick="nav(1)">Dalej</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 4;
+
+        function nav(dir) {
+            if (dir === 1) {
+                if (current < total) {
+                    current++;
+                    document.getElementById('s' + current).classList.add('active');
+                } else {
+                    window.location.href = "index.html";
+                }
+            } else if (dir === -1 && current > 1) {
+                document.getElementById('s' + current).classList.remove('active');
+                current--;
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('prevBtn').disabled = (current === 1);
+            document.getElementById('nextBtn').innerText = (current === total) ? "Koniec" : "Dalej";
+        }
+    </script>
+</body>
+</html>
