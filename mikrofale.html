@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mikrofale - Referat</title>
+    <title>Mikrofale w Technologii - Referat</title>
     <style>
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
             overflow: hidden;
-            background-color: #0d0d0d;
+            background-color: #050a0f;
             color: #ffffff;
             font-family: 'Arial', sans-serif;
         }
@@ -40,16 +40,15 @@
             z-index: 2;
         }
 
-        /* Stylistyka neonowa - odcienie niebieskiego i morskiego */
-        #s1 { background-color: #000a12; border-top: 6px solid #00f2ff; }
-        #s2 { background-color: #00101a; border-top: 6px solid #00f2ff; }
-        #s3 { background-color: #001622; border-top: 6px solid #00f2ff; }
-        #s4 { background-color: #001c2a; border-top: 6px solid #00f2ff; }
+        #s1 { background-color: #000d1a; border-top: 6px solid #00d9ff; }
+        #s2 { background-color: #001426; border-top: 6px solid #00d9ff; }
+        #s3 { background-color: #001a33; border-top: 6px solid #00d9ff; }
+        #s4 { background-color: #002140; border-top: 6px solid #00d9ff; }
 
-        h1 { font-size: 1.8rem; color: #00f2ff; margin-top: 30px; margin-bottom: 20px; font-weight: bold; text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
-        p { font-size: 1.1rem; max-width: 850px; line-height: 1.5; color: #f0f0f0; margin: 10px 0; }
-        ul { text-align: left; font-size: 1rem; line-height: 1.6; display: inline-block; }
-        b { color: #80f9ff; }
+        h1 { font-size: 1.8rem; color: #00d9ff; margin-top: 30px; margin-bottom: 20px; font-weight: bold; text-shadow: 0 0 15px rgba(0, 217, 255, 0.4); }
+        p { font-size: 1.1rem; max-width: 850px; line-height: 1.6; color: #e0e6ed; margin: 10px 0; }
+        ul { text-align: left; font-size: 1.05rem; line-height: 1.7; display: inline-block; }
+        b { color: #80ebff; }
 
         .controls {
             position: fixed;
@@ -62,12 +61,12 @@
             z-index: 1000;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(transparent, #0d0d0d 40%);
+            background: linear-gradient(transparent, #050a0f 50%);
         }
 
         .nav-btn {
-            background: #1a1a1a;
-            border: 2px solid #00f2ff;
+            background: #001a33;
+            border: 2px solid #00d9ff;
             color: white;
             padding: 10px 25px;
             border-radius: 4px;
@@ -77,40 +76,41 @@
             transition: 0.3s;
         }
 
-        .nav-btn:hover { background: #00f2ff; color: black; }
+        .nav-btn:hover { background: #00d9ff; color: #000; }
         .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
     </style>
 </head>
 <body>
 
     <section id="s1" class="active">
-        <h1>Czym są mikrofale?</h1>
-        <p><b>Mikrofale</b> to rodzaj promieniowania elektromagnetycznego o długości fali od ok. 1 mm do 30 cm. Znajdują się w widmie pomiędzy falami radiowymi a podczerwienią.</p>
-        <p>Ich nazwa ("mikro") wzięła się stąd, że mają krótszą falę niż tradycyjne fale radiowe używane dawniej w radiofonii.</p>
+        <h1>Właściwości mikrofal</h1>
+        <p>Mikrofale to fale elektromagnetyczne o częstotliwości od <b>300 MHz do 300 GHz</b>. Rozchodzą się w liniach prostych i potrafią przenikać przez ziemską atmosferę.</p>
+        <p><b>Mikrofale umożliwiają</b> przesyłanie sygnałów bez odbijania się od jonosfery, co odróżnia je od fal radiowych o mniejszej częstotliwości.</p>
     </section>
 
     <section id="s2">
-        <h1>Jak powstają?</h1>
-        <p>W naturze mikrofale są częścią promieniowania kosmicznego. Jednak w technologii wytwarzamy je sztucznie za pomocą specjalnych lamp elektronowych (np. <b>magnetronów</b>) lub układów półprzewodnikowych.</p>
-        <p>Magnetron to serce każdej kuchenki mikrofalowej – zamienia on energię elektryczną na bardzo silne pole elektromagnetyczne.</p>
+        <h1>Radiolokacja</h1>
+        <p>Mikrofale pozwalają na precyzyjne namierzanie obiektów. Systemy radarowe wysyłają wiązkę, która odbija się od przeszkody i wraca do odbiornika z informacją o jej położeniu.</p>
+        <p>Dzięki temu możliwe jest:<br>
+        • Bezpieczne kierowanie ruchem lotniczym.<br>
+        • Wykrywanie opadów deszczu i burz.<br>
+        • Pomiar prędkości pojazdów w ruchu drogowym.</p>
     </section>
 
     <section id="s3">
-        <h1>Zastosowania mikrofali</h1>
+        <h1>Łączność bezprzewodowa</h1>
+        <p><b>Mikrofale umożliwiają</b> działanie większości współczesnych systemów komunikacji. To podstawa technologii, z których korzystamy każdego dnia.</p>
         <ul style="list-style-type: square;">
-            <li><b>Telekomunikacja:</b> Obsługa sieci Wi-Fi, Bluetooth oraz telefonia komórkowa (LTE/5G).</li>
-            <li><b>Nawigacja:</b> Systemy GPS, które pozwalają wyznaczyć trasę w telefonie.</li>
-            <li><b>Radary:</b> Używane w lotnictwie i przez policję do pomiaru prędkości.</li>
-            <li><b>Gastronomia:</b> Szybkie podgrzewanie potraw poprzez wprawianie cząsteczek wody w drgania.</li>
+            <li><b>Standardy GPS:</b> Odbiór sygnału z satelitów nawigacyjnych.</li>
+            <li><b>Sieci Wi-Fi i Bluetooth:</b> Bezprzewodowa wymiana danych na krótkie dystanse.</li>
+            <li><b>Sieci komórkowe (LTE/5G):</b> Szybki przesył internetu mobilnego.</li>
         </ul>
     </section>
 
     <section id="s4">
-        <h1>Bezpieczeństwo i zdrowie</h1>
-        <p>Mikrofale są promieniowaniem <b>niejonizującym</b>, co oznacza, że nie niszczą struktury DNA (w przeciwieństwie do promieni X). Są bezpieczne, o ile urządzenia są szczelne.</p>
-        <p><b>Ważne fakty:</b><br>
-        • Metalowe przedmioty w mikrofalówce mogą powodować iskrzenie i pożar.<br>
-        • Silne, nieskoncentrowane pole mikrofalowe może powodować przegrzanie tkanek organizmu, dlatego radary i nadajniki są odpowiednio zabezpieczone.</p>
+        <h1>Mikrofalowe promieniowanie tła</h1>
+        <p>W skali wszechświata mikrofale pełnią rolę kluczowego źródła informacji dla nauki. Cała przestrzeń kosmiczna jest wypełniona słabym promieniowaniem mikrofalowym.</p>
+        <p>Promieniowanie to jest uznawane za <b>"echo" Wielkiego Wybuchu</b>. Jego analiza pozwala fizykom badać najstarsze struktury wszechświata i jego ewolucję.</p>
     </section>
 
     <div class="controls">
