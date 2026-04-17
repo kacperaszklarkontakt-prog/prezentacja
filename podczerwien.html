@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Promieniowanie Podczerwone - Referat</title>
+    <title>Podczerwień - Prezentacja</title>
     <style>
         body, html {
             margin: 0;
@@ -23,16 +23,14 @@
             height: 100%;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start; /* Zmiana na start, żeby tekst nie uciekał pod przyciski */
+            justify-content: center;
             align-items: center;
             padding: 20px;
-            padding-bottom: 100px; /* Miejsce na przyciski */
             box-sizing: border-box;
             text-align: center;
             transform: translateY(-100%); 
             transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 1;
-            overflow-y: auto; /* Dodatkowe przewijanie treści na małym ekranie */
         }
 
         section.active {
@@ -40,75 +38,58 @@
             z-index: 2;
         }
 
-        #s1 { background-color: #120000; border-top: 6px solid #e60000; }
-        #s2 { background-color: #1a0000; border-top: 6px solid #e60000; }
-        #s3 { background-color: #220000; border-top: 6px solid #e60000; }
-        #s4 { background-color: #2a0000; border-top: 6px solid #e60000; }
+        #s1 { background-color: #1a0000; border-top: 6px solid #ff0000; }
+        #s2 { background-color: #250000; border-top: 6px solid #ff3333; }
+        #s3 { background-color: #300000; border-top: 6px solid #ff5555; }
 
-        h1 { font-size: 1.8rem; color: #ff4d4d; margin-top: 30px; margin-bottom: 20px; font-weight: bold; }
-        p { font-size: 1.1rem; max-width: 850px; line-height: 1.5; color: #f0f0f0; margin: 10px 0; }
-        ul { text-align: left; font-size: 1rem; line-height: 1.6; display: inline-block; }
+        h1 { font-size: 2rem; color: #ff4d4d; margin-bottom: 20px; font-weight: bold; }
+        p { font-size: 1.2rem; max-width: 800px; line-height: 1.6; color: #f0f0f0; }
         b { color: #ff8080; }
 
         .controls {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            height: 90px;
+            bottom: 40px;
             width: 100%;
             display: flex;
-            gap: 15px;
+            gap: 20px;
             z-index: 1000;
             justify-content: center;
-            align-items: center;
-            background: linear-gradient(transparent, #0d0d0d 40%);
         }
 
         .nav-btn {
             background: #1a1a1a;
             border: 2px solid #ff4d4d;
             color: white;
-            padding: 10px 25px;
+            padding: 12px 30px;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 1rem;
             text-transform: uppercase;
-            transition: 0.3s;
         }
 
-        .nav-btn:hover { background: #ff4d4d; color: black; }
-        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+        .nav-btn:disabled { opacity: 0.2; }
     </style>
 </head>
 <body>
 
     <section id="s1" class="active">
-        <h1>Charakterystyka promieniowania</h1>
-        <p><b>Promieniowanie podczerwone (IR)</b> to fala elektromagnetyczna o długości większej niż światło widzialne, ale mniejszej niż fale radiowe.</p>
-        <p>W widmie fal znajduje się bezpośrednio pod kolorem czerwonym. Często nazywane jest <b>promieniowaniem cieplnym</b>, ponieważ odbieramy je głównie jako ciepło.</p>
+        <h1>Co to jest i jak powstaje?</h1>
+        <p><b>Podczerwień to</b> niewidzialne promieniowanie, które przenosi ciepło. Każdy obiekt, który ma temperaturę wyższą od zera, wysyła takie fale.</p>
+        <p><b>Powstaje ona</b> w wyniku ruchu cząsteczek wewnątrz ciepłych przedmiotów – im coś jest cieplejsze, tym więcej podczerwieni emituje.</p>
     </section>
 
     <section id="s2">
-        <h1>Źródła podczerwieni</h1>
-        <p>Podczerwień jest emitowana przez każde ciało o temperaturze wyższej od zera bezwzględnego.</p>
-        <p><b>Naturalne źródła:</b> Słońce (najsilniejsze źródło docierające do Ziemi) oraz organizmy żywe (ciepło ciała).<br><br>
-           <b>Sztuczne źródła:</b> Grzejniki elektryczne, klasyczne żarówki, lasery oraz procesy przemysłowe.</p>
+        <h1>Zastosowania i działanie</h1>
+        <p><b>Pilot do TV:</b> Dioda w pilocie wysyła szybkie impulsy podczerwieni (jak alfabet Morse’a). Odbiornik w telewizorze je odczytuje i zmienia kanał.</p>
+        <p><b>Termowizja:</b> Kamera nie potrzebuje światła. Wykrywa ona promieniowanie cieplne obiektów i zamienia je na obraz, gdzie różne kolory oznaczają inną temperaturę.</p>
+        <p><b>Termometr bezdotykowy:</b> Urządzenie skupia promieniowanie podczerwone wysyłane przez Twoje czoło na specjalnym czujniku, który błyskawicznie przelicza tę energię na stopnie Celsjusza.</p>
     </section>
+
 
     <section id="s3">
-        <h1>Zastosowania praktyczne</h1>
-        <ul style="list-style-type: square;">
-            <li><b>Elektronika:</b> Piloty RTV, bezprzewodowe myszki.</li>
-            <li><b>Medycyna:</b> Zabiegi rozgrzewające i fizykoterapia.</li>
-            <li><b>Termowizja:</b> Kamery strażackie i czujniki ruchu.</li>
-            <li><b>Astronomia:</b> Obserwacje teleskopowe (np. Teleskop Jamesa Webba).</li>
-        </ul>
-    </section>
-
-    <section id="s4">
-        <h1>Wpływ na zdrowie</h1>
-        <p>Podczerwień w umiarkowanych dawkach jest bezpieczna i lecznicza – pomaga w regeneracji tkanek i rozluźnianiu mięśni.</p>
-        <p><b>Zagrożenia:</b> Bardzo silne źródła mogą spowodować oparzenia. Brak odruchu mrugania przy kontakcie z podczerwienią sprawia, że silne wiązki są groźne dla soczewki i siatkówki oka.</p>
+        <h1>Wpływ na człowieka</h1>
+        <p><b>Czy podczerwień jest szkodliwa?</b> W normalnych dawkach nie. Ogrzewa nas i pomaga w leczeniu mięśni czy stanów zapalnych.</p>
+        <p><b>Jednak silne źródła</b> mogą uszkodzić wzrok. Ponieważ jej nie widzimy, nasze oko nie mruga odruchowo, co przy mocnym skupieniu fali może być niebezpieczne dla siatkówki.</p>
     </section>
 
     <div class="controls">
@@ -118,7 +99,7 @@
 
     <script>
         let current = 1;
-        const total = 4;
+        const total = 3;
 
         function nav(dir) {
             if (dir === 1) {
@@ -126,14 +107,12 @@
                     current++;
                     document.getElementById('s' + current).classList.add('active');
                 } else {
-                    // Powrót do strony głównej
                     window.location.href = "index.html";
                 }
             } else if (dir === -1 && current > 1) {
                 document.getElementById('s' + current).classList.remove('active');
                 current--;
             }
-            
             updateUI();
         }
 
