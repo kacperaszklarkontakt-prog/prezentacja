@@ -31,35 +31,38 @@
         .presentation { display: none; width: 100%; height: 100%; position: relative; }
         section {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            display: flex; flex-direction: column; justify-content: center;
-            align-items: center; padding: 20px; box-sizing: border-box;
+            display: flex; flex-direction: column; justify-content: flex-start;
+            align-items: center; padding: 40px; box-sizing: border-box;
             text-align: center; transform: translateY(-100%); 
             transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;
+            overflow-y: auto;
         }
         section.active { transform: translateY(0); z-index: 2; }
-        h2 { font-size: 1.8rem; margin-bottom: 20px; font-weight: bold; }
-        p { font-size: 1.15rem; max-width: 800px; line-height: 1.6; }
-        b { font-weight: bold; }
+        h2 { font-size: 1.8rem; margin-top: 20px; margin-bottom: 20px; font-weight: bold; }
+        p { font-size: 1.15rem; max-width: 850px; line-height: 1.6; }
+        .list-item { text-align: left; max-width: 800px; margin-bottom: 12px; border-left: 3px solid; padding-left: 15px; width: 100%; }
 
         /* PODCZERWIEŃ STYLE */
         #podczerwien section { background-color: #1a0000; border-top: 6px solid #ff0000; }
         #podczerwien h2 { color: #ff4d4d; }
         #podczerwien b { color: #ff8080; }
+        #podczerwien .list-item { border-color: #ff4d4d; }
 
         /* MIKROFALE STYLE */
-        #mikrofale section { background-color: #050a0f; border-top: 6px solid #00d9ff; overflow-y: auto; justify-content: flex-start; padding-top: 40px; }
+        #mikrofale section { background-color: #050a0f; border-top: 6px solid #00d9ff; }
         #mikrofale h2 { color: #00d9ff; text-shadow: 0 0 15px rgba(0, 217, 255, 0.4); }
         #mikrofale b { color: #80ebff; }
-        ul { text-align: left; display: inline-block; list-style-type: square; }
+        #mikrofale .list-item { border-color: #00d9ff; }
 
         /* KONTROLKI */
         .controls {
-            position: fixed; bottom: 40px; width: 100%; display: flex;
-            gap: 20px; z-index: 1000; justify-content: center;
+            position: fixed; bottom: 0; width: 100%; height: 90px; display: flex;
+            gap: 20px; z-index: 1000; justify-content: center; align-items: center;
+            background: linear-gradient(transparent, #0a0a0a 60%);
         }
         .nav-btn {
-            background: rgba(26, 26, 26, 0.8); border: 2px solid white; color: white;
-            padding: 12px 30px; border-radius: 4px; cursor: pointer;
+            background: rgba(26, 26, 26, 0.9); border: 2px solid white; color: white;
+            padding: 10px 25px; border-radius: 4px; cursor: pointer;
             font-size: 0.9rem; text-transform: uppercase;
         }
         .infra-border { border-color: #ff4d4d; }
@@ -79,26 +82,28 @@
 
     <div id="podczerwien" class="presentation">
         <section id="p1" class="active">
-            <h2>Co to jest i jak powstaje?</h2>
-            <p><b>Podczerwień to</b> niewidzialne promieniowanie, które przenosi ciepło. Każdy obiekt o temperaturze wyższej od zera bezwzględnego emituje takie fale.</p>
-            <p><b>Powstaje ona</b> w wyniku ruchu cząsteczek wewnątrz materii – natężenie emisji wzrasta wraz z temperaturą obiektu.</p>
+            <h2>Co to jest i jak to odkryto?</h2>
+            <p><b>Podczerwień to</b> niewidzialne promieniowanie przenoszące ciepło. Każdy obiekt o temperaturze wyższej od zera bezwzględnego emituje te fale.</p>
+            <p><b>Odkrycie:</b> William Herschel badał temperaturę kolorów tęczy. Zauważył, że termometr wskazuje najwyższe ciepło <b>tuż za kolorem czerwonym</b>, tam gdzie pozornie nic nie było widać.</p>
         </section>
         <section id="p2">
-            <h2>Rodzaje podczerwieni</h2>
-            <p><b>Bliska podczerwień:</b> Znajduje się najbliżej pasma widzialnego. Wykorzystywana w nadajnikach sterujących i światłowodach.</p>
-            <p><b>Daleka podczerwień:</b> Odpowiada za transport energii cieplnej, odczuwalny jako promieniowanie z nagrzanych powierzchni.</p>
+            <h2>Jak powstaje podczerwień?</h2>
+            <p>Powstaje ona w wyniku drgań cząsteczek wewnątrz materii. Im obiekt jest cieplejszy, tym silniejsze promieniowanie wysyła w przestrzeń.</p>
+            <p><b>Podczerwień umożliwia</b> wymianę ciepła bez kontaktu fizycznego – dlatego czujemy ciepło słońca lub ogniska na odległość.</p>
         </section>
         <section id="p3">
-            <h2>Zastosowania i działanie</h2>
-            <p><b>Pilot do TV:</b> Dioda wysyła impulsy podczerwieni. Odbiornik w urządzeniu rejestruje fale i wykonuje funkcję.</p>
-            <p><b>Termowizja:</b> Obrazuje rozkład temperatur poprzez detekcję promieniowania cieplnego, co pozwala widzieć w ciemności.</p>
-            <p><b>Kryminalistyka:</b> Służy do analizy autentyczności dokumentów i dzieł sztuki bez ich niszczenia.</p>
-            <p><b>Termometr bezdotykowy:</b> Skupia promieniowanie z czoła na czujniku, który przetwarza energię na wynik temperatury.</p>
+            <h2>Zastosowania (6 przykładów)</h2>
+            <div class="list-item"><b>1. Piloty TV:</b> Wysyłają impulsy, które odbiornik w TV zamienia na komendy.</div>
+            <div class="list-item"><b>2. Termowizja:</b> Pozwala widzieć ludzi w całkowitej ciemności na podstawie ich ciepła.</div>
+            <div class="list-item"><b>3. Termometry:</b> Błyskawicznie mierzą temperaturę czoła, zbierając energię IR.</div>
+            <div class="list-item"><b>4. Noktowizja:</b> Doświetla teren falami IR, które widzą tylko specjalne kamery.</div>
+            <div class="list-item"><b>5. Medycyna:</b> Lampy rozgrzewające przyspieszają leczenie urazów mięśniowych.</div>
+            <div class="list-item"><b>6. Astronomia:</b> Teleskop Webba widzi przez pył kosmiczny obiekty emitujące podczerwień.</div>
         </section>
         <section id="p4">
             <h2>Wpływ na człowieka</h2>
-            <p><b>Czy podczerwień jest szkodliwa?</b> W typowych dawkach nie. Pomaga w fizjoterapii przy leczeniu stanów zapalnych mięśni.</p>
-            <p><b>Zagrożenia:</b> Bardzo silne źródła mogą uszkodzić wzrok. Brak reakcji mrugania na niewidoczną falę ułatwia dostęp promieniowania do siatkówki.</p>
+            <p><b>Czy podczerwień jest szkodliwa?</b> W normalnych dawkach jest bezpieczna i pożyteczna. Pozwala nam odczuwać ciepło i pomaga w rehabilitacji.</p>
+            <p><b>Zagrożenia:</b> Silne lasery IR są groźne dla oczu. Ponieważ fali nie widać, oko nie mruga odruchowo, co może doprowadzić do uszkodzenia siatkówki.</p>
         </section>
         <div class="controls">
             <button id="p-prev" class="nav-btn infra-border" onclick="nav('p', -1)" disabled>Wstecz</button>
@@ -108,33 +113,28 @@
 
     <div id="mikrofale" class="presentation">
         <section id="m1" class="active">
-            <h2>Właściwości mikrofal</h2>
-            <p>Mikrofale to fale o częstotliwości od <b>300 MHz do 300 GHz</b>. Rozchodzą się prostoliniowo i przenikają przez atmosferę.</p>
-            <p><b>Właściwości te</b> umożliwiają stabilną transmisję satelitarną bez odbijania się od jonosfery.</p>
+            <h2>Czym są mikrofale?</h2>
+            <p>Mikrofale to fale o bardzo wysokiej częstotliwości. Rozchodzą się w liniach prostych i przenikają przez deszcz oraz mgłę.</p>
+            <p><b>Mikrofale umożliwiają</b> stabilną łączność z satelitami, ponieważ nie odbijają się od atmosfery tak jak zwykłe fale radiowe.</p>
         </section>
         <section id="m2">
-            <h2>Radiolokacja i technika grzewcza</h2>
-            <p>• <b>Radary:</b> Wykorzystują odbicie wiązki od obiektów do określania ich pozycji i prędkości.</p>
-            <p>• <b>Kuchenki mikrofalowe:</b> Fale wprawiają w drgania cząsteczki wody w jedzeniu, co szybko podnosi jego temperaturę.</p>
+            <h2>Jak powstają?</h2>
+            <p>W technologii mikrofale generuje się sztucznie za pomocą magnetronów lub układów elektronicznych w masztach i satelitach.</p>
+            <p><b>Mikrofale pozwalają</b> na przesyłanie ogromnej ilości danych w bardzo krótkim czasie.</p>
         </section>
         <section id="m3">
-            <h2>Łączność bezprzewodowa</h2>
-            <p><b>Mikrofale stanowią</b> fundament nowoczesnych systemów komunikacji.</p>
-            <ul>
-                <li><b>Systemy GPS:</b> Odbiór danych z satelitów.</li>
-                <li><b>Wi-Fi i Bluetooth:</b> Bezprzewodowa wymiana danych. Kuchenki mikrofalowe mogą czasem zakłócać te połączenia.</li>
-                <li><b>Sieci komórkowe:</b> Obsługa standardów LTE oraz technologii 5G.</li>
-            </ul>
+            <h2>Zastosowania (6 przykładów)</h2>
+            <div class="list-item"><b>1. Wi-Fi:</b> Przesyłanie bezprzewodowego internetu w Twoim domu.</div>
+            <div class="list-item"><b>2. Telefonia 5G:</b> Obsługa ultraszybkiego internetu mobilnego.</div>
+            <div class="list-item"><b>3. Systemy GPS:</b> Precyzyjne ustalanie pozycji Twojego telefonu.</div>
+            <div class="list-item"><b>4. Radary:</b> Namierzanie samolotów i statków przez odbicie fali.</div>
+            <div class="list-item"><b>5. Bluetooth:</b> Bezprzewodowe przesyłanie muzyki do słuchawek.</div>
+            <div class="list-item"><b>6. Astronomia:</b> Badanie promieniowania tła (echa Wielkiego Wybuchu).</div>
         </section>
         <section id="m4">
-            <h2>Mikrofalowe promieniowanie tła</h2>
-            <p>Promieniowanie reliktowe wypełnia wszechświat i jest <b>pozostałością po Wielkim Wybuchu</b>.</p>
-            <p>Pozwala naukowcom badać procesy ewolucji wszechświata sprzed miliardów lat.</p>
-        </section>
-        <section id="m5">
             <h2>Wpływ na człowieka</h2>
-            <p>Mikrofale to promieniowanie <b>niejonizujące</b> – nie uszkadzają DNA ani struktury komórek.</p>
-            <p><b>Działanie termiczne:</b> Głównym skutkiem jest podnoszenie temperatury cząsteczek wody w tkankach. Normy techniczne gwarantują bezpieczeństwo użytkowników.</p>
+            <p>Mikrofale to promieniowanie <b>niejonizujące</b>, co oznacza, że nie uszkadzają one struktury DNA człowieka.</p>
+            <p><b>Bezpieczeństwo:</b> Jedynym realnym skutkiem działania silnego pola jest podniesienie temperatury cząsteczek wody w tkankach. Wszystkie urządzenia są projektowane tak, aby emisja była na bezpiecznym poziomie.</p>
         </section>
         <div class="controls">
             <button id="m-prev" class="nav-btn micro-border" onclick="nav('m', -1)" disabled>Wstecz</button>
@@ -147,11 +147,6 @@
         let activePres = '';
 
         function start(id) {
-            // Próba włączenia trybu pełnoekranowego
-            const doc = document.documentElement;
-            if (doc.requestFullscreen) doc.requestFullscreen();
-            else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
-
             activePres = id;
             currentIdx = 1;
             document.getElementById('main-menu').style.display = 'none';
@@ -160,14 +155,14 @@
         }
 
         function nav(prefix, dir) {
-            const total = (prefix === 'p') ? 4 : 5;
+            const total = (prefix === 'p') ? 4 : 4; 
             
             if (dir === 1) {
                 if (currentIdx < total) {
                     currentIdx++;
                     document.getElementById(prefix + currentIdx).classList.add('active');
                 } else {
-                    location.reload(); // Powrót do menu
+                    location.reload(); 
                 }
             } else if (dir === -1 && currentIdx > 1) {
                 document.getElementById(prefix + currentIdx).classList.remove('active');
@@ -178,10 +173,18 @@
 
         function updateUI() {
             const prefix = (activePres === 'podczerwien') ? 'p' : 'm';
-            const total = (prefix === 'p') ? 4 : 5;
+            const total = (prefix === 'p') ? 4 : 4;
             document.getElementById(prefix + '-prev').disabled = (currentIdx === 1);
             document.getElementById(prefix + '-next').innerText = (currentIdx === total) ? "Koniec" : "Dalej";
         }
+
+        // OBSŁUGA KLAWIATURY
+        document.addEventListener('keydown', (e) => {
+            if (activePres === '') return;
+            const prefix = (activePres === 'podczerwien') ? 'p' : 'm';
+            if (e.code === 'Space' || e.key === 'ArrowRight') nav(prefix, 1);
+            if (e.key === 'ArrowLeft') nav(prefix, -1);
+        });
     </script>
 </body>
 </html>
