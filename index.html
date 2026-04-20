@@ -2,80 +2,186 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Prezentacja: Promieniowanie</title>
     <style>
-        body {
-            background-color: #0a0a0a;
-            color: white;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
+        body, html {
+            margin: 0; padding: 0; height: 100%; overflow: hidden;
+            background-color: #0a0a0a; color: white;
+            font-family: 'Arial', sans-serif;
         }
 
-        h1 {
-            margin-bottom: 50px;
-            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        /* MENU GŁÓWNE */
+        #main-menu {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; height: 100vh; text-align: center;
         }
-
-        .container {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
+        h1 { margin-bottom: 50px; text-shadow: 0 0 10px rgba(255,255,255,0.3); font-size: 2rem; }
+        .container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
         .btn {
-            width: 250px;
-            padding: 20px;
-            text-align: center;
-            text-decoration: none;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: white;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: 3px solid;
+            width: 250px; padding: 20px; text-align: center; font-size: 1.5rem;
+            font-weight: bold; color: white; border-radius: 12px;
+            transition: all 0.3s ease; cursor: pointer; border: 3px solid;
         }
+        .btn-infra { background-color: #2a0505; border-color: #ff4d4d; box-shadow: 0 0 15px #ff4d4d; }
+        .btn-micro { background-color: #051a2a; border-color: #00f2ff; box-shadow: 0 0 15px #00f2ff; }
+        .btn:hover { transform: scale(1.05); }
 
-        /* Przycisk Podczerwień - Kolor Czerwony/Pomarańczowy */
-        .btn-infra {
-            background-color: #2a0505;
-            border-color: #ff4d4d;
-            box-shadow: 0 0 15px #ff4d4d, inset 0 0 10px #ff4d4d;
+        /* WSPÓLNE DLA PREZENTACJI */
+        .presentation { display: none; width: 100%; height: 100%; position: relative; }
+        section {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; box-sizing: border-box;
+            text-align: center; transform: translateY(-100%); 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1;
         }
+        section.active { transform: translateY(0); z-index: 2; }
+        h2 { font-size: 1.8rem; margin-bottom: 20px; font-weight: bold; }
+        p { font-size: 1.15rem; max-width: 800px; line-height: 1.6; }
+        b { font-weight: bold; }
 
-        .btn-infra:hover {
-            box-shadow: 0 0 30px #ff4d4d, inset 0 0 20px #ff4d4d;
-            transform: scale(1.05);
-        }
+        /* PODCZERWIEŃ STYLE */
+        #podczerwien section { background-color: #1a0000; border-top: 6px solid #ff0000; }
+        #podczerwien h2 { color: #ff4d4d; }
+        #podczerwien b { color: #ff8080; }
 
-        /* Przycisk Mikrofale - Kolor Niebieski/Morski */
-        .btn-micro {
-            background-color: #051a2a;
-            border-color: #00f2ff;
-            box-shadow: 0 0 15px #00f2ff, inset 0 0 10px #00f2ff;
-        }
+        /* MIKROFALE STYLE */
+        #mikrofale section { background-color: #050a0f; border-top: 6px solid #00d9ff; overflow-y: auto; justify-content: flex-start; padding-top: 40px; }
+        #mikrofale h2 { color: #00d9ff; text-shadow: 0 0 15px rgba(0, 217, 255, 0.4); }
+        #mikrofale b { color: #80ebff; }
+        ul { text-align: left; display: inline-block; list-style-type: square; }
 
-        .btn-micro:hover {
-            box-shadow: 0 0 30px #00f2ff, inset 0 0 20px #00f2ff;
-            transform: scale(1.05);
+        /* KONTROLKI */
+        .controls {
+            position: fixed; bottom: 40px; width: 100%; display: flex;
+            gap: 20px; z-index: 1000; justify-content: center;
         }
+        .nav-btn {
+            background: rgba(26, 26, 26, 0.8); border: 2px solid white; color: white;
+            padding: 12px 30px; border-radius: 4px; cursor: pointer;
+            font-size: 0.9rem; text-transform: uppercase;
+        }
+        .infra-border { border-color: #ff4d4d; }
+        .micro-border { border-color: #00d9ff; }
+        .nav-btn:disabled { opacity: 0.2; }
     </style>
 </head>
 <body>
 
-    <h1>Wybierz temat prezentacji</h1>
-
-    <div class="container">
-        <a href="podczerwien.html" class="btn btn-infra">Podczerwień</a>
-        <a href="mikrofale.html" class="btn btn-micro">Mikrofale</a>
+    <div id="main-menu">
+        <h1>Wybierz temat prezentacji</h1>
+        <div class="container">
+            <div class="btn btn-infra" onclick="start('podczerwien')">Podczerwień</div>
+            <div class="btn btn-micro" onclick="start('mikrofale')">Mikrofale</div>
+        </div>
     </div>
 
+    <div id="podczerwien" class="presentation">
+        <section id="p1" class="active">
+            <h2>Co to jest i jak powstaje?</h2>
+            <p><b>Podczerwień to</b> niewidzialne promieniowanie, które przenosi ciepło. Każdy obiekt o temperaturze wyższej od zera bezwzględnego emituje takie fale.</p>
+            <p><b>Powstaje ona</b> w wyniku ruchu cząsteczek wewnątrz materii – natężenie emisji wzrasta wraz z temperaturą obiektu.</p>
+        </section>
+        <section id="p2">
+            <h2>Rodzaje podczerwieni</h2>
+            <p><b>Bliska podczerwień:</b> Znajduje się najbliżej pasma widzialnego. Wykorzystywana w nadajnikach sterujących i światłowodach.</p>
+            <p><b>Daleka podczerwień:</b> Odpowiada za transport energii cieplnej, odczuwalny jako promieniowanie z nagrzanych powierzchni.</p>
+        </section>
+        <section id="p3">
+            <h2>Zastosowania i działanie</h2>
+            <p><b>Pilot do TV:</b> Dioda wysyła impulsy podczerwieni. Odbiornik w urządzeniu rejestruje fale i wykonuje funkcję.</p>
+            <p><b>Termowizja:</b> Obrazuje rozkład temperatur poprzez detekcję promieniowania cieplnego, co pozwala widzieć w ciemności.</p>
+            <p><b>Kryminalistyka:</b> Służy do analizy autentyczności dokumentów i dzieł sztuki bez ich niszczenia.</p>
+            <p><b>Termometr bezdotykowy:</b> Skupia promieniowanie z czoła na czujniku, który przetwarza energię na wynik temperatury.</p>
+        </section>
+        <section id="p4">
+            <h2>Wpływ na człowieka</h2>
+            <p><b>Czy podczerwień jest szkodliwa?</b> W typowych dawkach nie. Pomaga w fizjoterapii przy leczeniu stanów zapalnych mięśni.</p>
+            <p><b>Zagrożenia:</b> Bardzo silne źródła mogą uszkodzić wzrok. Brak reakcji mrugania na niewidoczną falę ułatwia dostęp promieniowania do siatkówki.</p>
+        </section>
+        <div class="controls">
+            <button id="p-prev" class="nav-btn infra-border" onclick="nav('p', -1)" disabled>Wstecz</button>
+            <button id="p-next" class="nav-btn infra-border" onclick="nav('p', 1)">Dalej</button>
+        </div>
+    </div>
+
+    <div id="mikrofale" class="presentation">
+        <section id="m1" class="active">
+            <h2>Właściwości mikrofal</h2>
+            <p>Mikrofale to fale o częstotliwości od <b>300 MHz do 300 GHz</b>. Rozchodzą się prostoliniowo i przenikają przez atmosferę.</p>
+            <p><b>Właściwości te</b> umożliwiają stabilną transmisję satelitarną bez odbijania się od jonosfery.</p>
+        </section>
+        <section id="m2">
+            <h2>Radiolokacja i technika grzewcza</h2>
+            <p>• <b>Radary:</b> Wykorzystują odbicie wiązki od obiektów do określania ich pozycji i prędkości.</p>
+            <p>• <b>Kuchenki mikrofalowe:</b> Fale wprawiają w drgania cząsteczki wody w jedzeniu, co szybko podnosi jego temperaturę.</p>
+        </section>
+        <section id="m3">
+            <h2>Łączność bezprzewodowa</h2>
+            <p><b>Mikrofale stanowią</b> fundament nowoczesnych systemów komunikacji.</p>
+            <ul>
+                <li><b>Systemy GPS:</b> Odbiór danych z satelitów.</li>
+                <li><b>Wi-Fi i Bluetooth:</b> Bezprzewodowa wymiana danych. Kuchenki mikrofalowe mogą czasem zakłócać te połączenia.</li>
+                <li><b>Sieci komórkowe:</b> Obsługa standardów LTE oraz technologii 5G.</li>
+            </ul>
+        </section>
+        <section id="m4">
+            <h2>Mikrofalowe promieniowanie tła</h2>
+            <p>Promieniowanie reliktowe wypełnia wszechświat i jest <b>pozostałością po Wielkim Wybuchu</b>.</p>
+            <p>Pozwala naukowcom badać procesy ewolucji wszechświata sprzed miliardów lat.</p>
+        </section>
+        <section id="m5">
+            <h2>Wpływ na człowieka</h2>
+            <p>Mikrofale to promieniowanie <b>niejonizujące</b> – nie uszkadzają DNA ani struktury komórek.</p>
+            <p><b>Działanie termiczne:</b> Głównym skutkiem jest podnoszenie temperatury cząsteczek wody w tkankach. Normy techniczne gwarantują bezpieczeństwo użytkowników.</p>
+        </section>
+        <div class="controls">
+            <button id="m-prev" class="nav-btn micro-border" onclick="nav('m', -1)" disabled>Wstecz</button>
+            <button id="m-next" class="nav-btn micro-border" onclick="nav('m', 1)">Dalej</button>
+        </div>
+    </div>
+
+    <script>
+        let currentIdx = 1;
+        let activePres = '';
+
+        function start(id) {
+            // Próba włączenia trybu pełnoekranowego
+            const doc = document.documentElement;
+            if (doc.requestFullscreen) doc.requestFullscreen();
+            else if (doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
+
+            activePres = id;
+            currentIdx = 1;
+            document.getElementById('main-menu').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+            updateUI();
+        }
+
+        function nav(prefix, dir) {
+            const total = (prefix === 'p') ? 4 : 5;
+            
+            if (dir === 1) {
+                if (currentIdx < total) {
+                    currentIdx++;
+                    document.getElementById(prefix + currentIdx).classList.add('active');
+                } else {
+                    location.reload(); // Powrót do menu
+                }
+            } else if (dir === -1 && currentIdx > 1) {
+                document.getElementById(prefix + currentIdx).classList.remove('active');
+                currentIdx--;
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            const prefix = (activePres === 'podczerwien') ? 'p' : 'm';
+            const total = (prefix === 'p') ? 4 : 5;
+            document.getElementById(prefix + '-prev').disabled = (currentIdx === 1);
+            document.getElementById(prefix + '-next').innerText = (currentIdx === total) ? "Koniec" : "Dalej";
+        }
+    </script>
 </body>
 </html>
