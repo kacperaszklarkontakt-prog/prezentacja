@@ -11,6 +11,53 @@
             font-family: 'Arial', sans-serif;
         }
 
+        /* --- NOWY KOD: PANEL PIN CODE --- */
+        #pin-panel {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #050a0f; z-index: 9999; /* Wysoki z-index upewnia się, że panel jest zawsze na wierzchu */
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        #pin-title {
+            color: #00d9ff; text-shadow: 0 0 15px rgba(0, 217, 255, 0.8);
+            font-family: monospace; font-size: 2rem; margin-bottom: 40px; letter-spacing: 2px; text-transform: uppercase;
+        }
+        /* Siatka przycisków 2x3 */
+        .pin-grid {
+            display: grid; grid-template-columns: repeat(2, 100px); gap: 20px;
+        }
+        .pin-btn {
+            width: 100px; height: 100px; cursor: pointer; border-radius: 12px;
+            border: 3px solid #00d9ff; box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .pin-btn:active { 
+            transform: scale(0.9); /* Efekt wciśnięcia */
+            box-shadow: 0 0 25px rgba(0, 217, 255, 1); 
+        }
+        
+        /* Kolory przycisków */
+        .pin-yellow { background-color: #f1c40f; }
+        .pin-blue { background-color: #0984e3; }
+        .pin-red { background-color: #d63031; }
+        .pin-white { background-color: #dfe6e9; }
+        .pin-orange { background-color: #e67e22; }
+        .pin-brown { background-color: #8b4513; }
+
+        /* Wskaźniki wpisywania PINu (kropki) */
+        #pin-indicators {
+            margin-top: 30px; display: flex; gap: 15px;
+        }
+        .dot {
+            width: 20px; height: 20px; border-radius: 50%;
+            border: 2px solid #00d9ff; box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            transition: background-color 0.2s;
+        }
+        .dot.filled { 
+            background-color: #00d9ff; 
+            box-shadow: 0 0 15px #00d9ff; 
+        }
+        /* --- KONIEC STYLÓW PIN CODE --- */
+
         /* MENU GŁÓWNE */
         #main-menu {
             display: flex; flex-direction: column; align-items: center;
@@ -72,6 +119,23 @@
 </head>
 <body>
 
+    <div id="pin-panel">
+        <h2 id="pin-title">WPROWADŹ KOD</h2>
+        <div class="pin-grid">
+            <div class="pin-btn pin-yellow" onclick="pressPin('yellow')"></div>
+            <div class="pin-btn pin-blue" onclick="pressPin('blue')"></div>
+            <div class="pin-btn pin-red" onclick="pressPin('red')"></div>
+            <div class="pin-btn pin-white" onclick="pressPin('white')"></div>
+            <div class="pin-btn pin-orange" onclick="pressPin('orange')"></div>
+            <div class="pin-btn pin-brown" onclick="pressPin('brown')"></div>
+        </div>
+        <div id="pin-indicators">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
     <div id="main-menu">
         <h1>Wybierz temat prezentacji</h1>
         <div class="container">
@@ -143,6 +207,66 @@
     </div>
 
     <script>
+        // --- NOWY KOD: LOGIKA PIN CODE ---
+        let enteredPin = [];
+        // Poniżej definiujemy poprawną kolejność: Niebieski, Czerwony, Niebieski, Czerwony
+        const correctPin = ['blue', 'red', 'blue', 'red'];
+
+        function pressPin(color) {
+            // Zapisz wprowadzany kolor tylko jeśli nie mamy jeszcze 4 wprowadzonych
+            if (enteredPin.length < 4) {
+                enteredPin.push(color);
+                updatePinDots();
+            }
+            
+            // Jeśli wprowadzono 4 kolory, po krótkiej pauzie (300ms) sprawdź czy hasło jest poprawne
+            if (enteredPin.length === 4) {
+                setTimeout(checkPin, 300); 
+            }
+        }
+
+        function updatePinDots() {
+            // Pobieramy wszystkie kółeczka i "zapalamy" je w zależności od ilości wpisanych kolorów
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index < enteredPin.length) {
+                    dot.classList.add('filled');
+                } else {
+                    dot.classList.remove('filled');
+                }
+            });
+        }
+
+        function checkPin() {
+            // Porównujemy każdy element wprowadzonego pinu z poprawnym pinem
+            const isCorrect = enteredPin.every((val, index) => val === correctPin[index]);
+            const title = document.getElementById('pin-title');
+            
+            if (isCorrect) {
+                // Kod prawidłowy - ukrywamy panel po sekundzie
+                title.style.color = '#00ff00';
+                title.style.textShadow = '0 0 15px #00ff00';
+                title.innerText = 'DOSTĘP PRZYZNANY';
+                setTimeout(() => {
+                    document.getElementById('pin-panel').style.display = 'none';
+                }, 1000);
+            } else {
+                // Kod błędny - informujemy użytkownika i resetujemy stan po sekundzie
+                title.style.color = '#ff4d4d';
+                title.style.textShadow = '0 0 15px #ff4d4d';
+                title.innerText = 'BŁĘDNY KOD';
+                setTimeout(() => {
+                    enteredPin = [];
+                    updatePinDots();
+                    title.style.color = '#00d9ff';
+                    title.style.textShadow = '0 0 15px rgba(0, 217, 255, 0.8)';
+                    title.innerText = 'WPROWADŹ KOD';
+                }, 1000);
+            }
+        }
+        // --- KONIEC LOGIKI PIN CODE ---
+
+        // KOD PREZENTACJI (bez zmian)
         let currentIdx = 1;
         let activePres = '';
 
@@ -180,7 +304,7 @@
 
         // OBSŁUGA KLAWIATURY
         document.addEventListener('keydown', (e) => {
-            if (activePres === '') return;
+            if (activePres === '') return; // Jeśli użytkownik jest na menu lub ekranie PIN, klawiatura nie przewija slajdów
             const prefix = (activePres === 'podczerwien') ? 'p' : 'm';
             if (e.code === 'Space' || e.key === 'ArrowRight') nav(prefix, 1);
             if (e.key === 'ArrowLeft') nav(prefix, -1);
